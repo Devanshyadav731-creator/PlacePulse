@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="A fictional PlacePulse demonstration profile for {{ place.name }}."
+    >
+    <meta name="theme-color" content="#FAFBF8">
+    <title>{{ title }} — PlacePulse demo</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/explore.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/place-detail.css') }}">
+    <script src="{{ url_for('static', path='/js/main.js') }}" defer></script>
+    <script src="{{ url_for('static', path='/js/place-detail.js') }}" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    {% include "partials/site_header.html" %}
+
+    <main
+      id="main-content"
+      class="page-width detail-page"
+      data-place-slug="{{ place.slug }}"
+      data-place-name="{{ place.name }}"
+    >
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="{{ url_for('home') }}">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ url_for('explore') }}">Explore</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ place.name }}</span>
+      </nav>
+
+      <article class="detail-layout">
+        <div class="detail-art art-{{ place.visual }}" aria-hidden="true">
+          <span class="demo-data-label">DEMO DATA</span>
+          {% include "partials/place_illustration.html" %}
+        </div>
+
+        <div class="detail-content">
+          <span class="detail-category">{{ place.category }}</span>
+          <h1>{{ place.name }}</h1>
+          <p class="detail-area">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M8 14s5-4.2 5-8A5 5 0 1 0 3 6c0 3.8 5 8 5 8Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <circle cx="8" cy="6" r="1.5" fill="currentColor"/>
+            </svg>
+            Fictional area: {{ place.area }}
+          </p>
+          <p class="detail-description">{{ place.description }}</p>
+          <div class="detail-demo-note">
+            <strong>Prototype example only</strong>
+            <p>This place and its details are fictional sample content, not real-time or verified information.</p>
+          </div>
+          <a class="button button-secondary" href="{{ url_for('explore') }}">
+            Back to Explore
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M16 10H5m4 4-4-4 4-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <section class="detail-section" aria-labelledby="facilities-title">
+        <div class="detail-section-heading">
+          <div>
+            <p class="eyebrow">A helpful snapshot</p>
+            <h2 id="facilities-title">Facilities &amp; availability</h2>
+            <p>Sample statuses are here to show how practical place details could look.</p>
+          </div>
+          <span class="demo-banner">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M10 9v4m0-7h.01" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/>
+            </svg>
+            Demo statuses only
+          </span>
+        </div>
+
+        <div class="facility-status-grid">
+          {% for facility in place.facility_statuses %}
+          <article class="facility-status-card">
+            <span class="facility-status-icon icon-{{ facility.icon }}" aria-hidden="true">
+              {% include "partials/facility_icon.html" %}
+            </span>
+            <div class="facility-status-copy">
+              <h3>{{ facility.name }}</h3>
+              <span class="status-pill status-{{ facility.status|lower|replace(' ', '-') }}">
+                {{ facility.status }}
+              </span>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="detail-section updates-section" aria-labelledby="updates-title">
+        <div class="detail-section-heading updates-heading">
+          <div>
+            <p class="eyebrow">A sense of what matters</p>
+            <h2 id="updates-title">Recent Community Updates</h2>
+            <p>Example reports show how a place can change from one visit to the next.</p>
+          </div>
+          <button class="button button-primary share-update-button" type="button" data-open-update>
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/>
+            </svg>
+            Share an Update
+          </button>
+        </div>
+
+        <p class="updates-demo-disclaimer">
+          These are fictional demonstration updates. They were not submitted by a real community and are not verified.
+        </p>
+
+        <div class="browser-reports" id="browser-reports" hidden>
+          <div class="browser-reports-heading">
+            <div>
+              <h3 id="browser-reports-title" tabindex="-1">Your browser-only updates</h3>
+              <p>These are visible only in this browser and are not shared with other visitors.</p>
+            </div>
+            <span class="browser-storage-badge">THIS BROWSER · DEMO</span>
+          </div>
+          <ol class="browser-report-list" id="browser-report-list"></ol>
+        </div>
+        <p class="browser-reports-error" id="browser-reports-error" role="alert" hidden></p>
+
+        <div class="sample-updates-heading">
+          <h3>Fictional sample updates</h3>
+          <span>Included with this prototype</span>
+        </div>
+        <ol class="community-update-list">
+          {% for update in community_updates %}
+          <li class="community-update update-{{ update.freshness_class }}">
+            <span class="update-timeline-mark" aria-hidden="true"></span>
+            <article class="community-update-card">
+              <div class="community-update-heading">
+                <div>
+                  <span class="update-facility">{{ update.facility }}</span>
+                  <span class="status-pill status-{{ update.status|lower|replace(' ', '-') }}">
+                    {{ update.status }}
+                  </span>
+                </div>
+                <span class="freshness-indicator freshness-{{ update.freshness_class }}">
+                  {{ update.freshness_label }} · {{ update.age_label }}
+                </span>
+              </div>
+              <time class="update-time" datetime="{{ update.reported_at }}">
+                {{ update.timestamp_label }}
+              </time>
+              <p class="update-demo-label">Fictional sample update · not a verified report</p>
+            </article>
+          </li>
+          {% endfor %}
+        </ol>
+      </section>
+
+      <dialog class="update-dialog" id="update-dialog" aria-labelledby="update-dialog-title">
+        <div class="update-dialog-inner">
+          <div class="update-dialog-heading">
+            <div>
+              <p class="eyebrow">A prototype interaction</p>
+              <h2 id="update-dialog-title">Share an Update</h2>
+            </div>
+            <button class="dialog-close" type="button" data-close-update aria-label="Close update form">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/>
+              </svg>
+            </button>
+          </div>
+          <p class="dialog-intro">
+            Add a sample report for this place. It will be saved in this browser only, not sent to the app or shared with other visitors.
+          </p>
+          <div class="selected-place-summary">
+            <span class="selected-place-label">Selected place</span>
+            <strong id="update-place-name">{{ place.name }}</strong>
+            <span class="selected-place-demo">DEMO PLACE</span>
+          </div>
+
+          <div class="update-success" id="update-success" role="status" aria-live="polite" hidden>
+            <span class="success-mark" aria-hidden="true">
+              <svg viewBox="0 0 28 28">
+                <path d="m6 14 5 5L22 8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+              </svg>
+            </span>
+            <p class="eyebrow">Saved in this browser</p>
+            <h3 id="update-success-title">Your demo update is ready.</h3>
+            <p id="update-success-copy">It appears on this place page and is not shared with anyone else.</p>
+            <div class="update-success-actions">
+              <button class="button button-primary" type="button" data-view-browser-report>View this update</button>
+              <button class="button button-secondary" type="button" data-close-update>Close</button>
+            </div>
+          </div>
+
+          <form class="update-form" id="share-update-form" method="dialog" novalidate>
+            <fieldset class="choice-group" id="facility-group" aria-describedby="facility-error">
+              <legend>Choose a facility <span>Required</span></legend>
+              <div class="selection-grid facility-selection-grid">
+                {% for facility in place.facility_statuses %}
+                <label class="selection-card facility-choice">
+                  <input type="radio" name="facility" value="{{ facility.name }}" required>
+                  <span class="selection-card-content">
+                    <span class="selection-icon icon-{{ facility.icon }}" aria-hidden="true">
+                      {% include "partials/facility_icon.html" %}
+                    </span>
+                    <span class="selection-name">{{ facility.name }}</span>
+                  </span>
+                </label>
+                {% endfor %}
+              </div>
+              <p class="field-error" id="facility-error" hidden>Please choose a facility before submitting.</p>
+            </fieldset>
+
+            <fieldset class="choice-group" id="status-group" aria-describedby="status-error">
+              <legend>How available is it? <span>Required</span></legend>
+              <div class="selection-grid status-selection-grid">
+                {% for status in availability_statuses %}
+                <label class="selection-card status-choice status-choice-{{ status|lower|replace(' ', '-') }}">
+                  <input type="radio" name="status" value="{{ status }}" required>
+                  <span class="selection-card-content">
+                    <span class="status-choice-icon" aria-hidden="true">
+                      {% if status == "Available" %}
+                      <svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                      {% elif status == "Limited" %}
+                      <svg viewBox="0 0 20 20"><path d="M4 10h12M10 4v12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>
+                      {% elif status == "Unavailable" %}
+                      <svg viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>
+                      {% else %}
+                      <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 7.5a2.1 2.1 0 1 1 3.5 1.6c-1 .9-1.5 1.2-1.5 2.4m0 2.3v.1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>
+                      {% endif %}
+                    </span>
+                    <span class="selection-name">{{ status }}</span>
+                  </span>
+                </label>
+                {% endfor %}
+              </div>
+              <p class="field-error" id="status-error" hidden>Please choose an availability status.</p>
+            </fieldset>
+
+            <div class="description-field">
+              <label for="update-description">Add a short description <span>(optional)</span></label>
+              <textarea
+                id="update-description"
+                name="description"
+                rows="3"
+                maxlength="180"
+                placeholder="Share a little context (up to 180 characters)"
+              ></textarea>
+            </div>
+            <p class="update-form-error" id="update-form-error" role="alert" hidden></p>
+            <p class="form-loading-message" id="form-loading-message" role="status" aria-live="polite" hidden>
+              Saving this sample in browser storage…
+            </p>
+
+            <div class="update-form-actions">
+              <button class="button button-primary update-submit-button" type="submit" data-submit-update>
+                <span class="submit-spinner" aria-hidden="true"></span>
+                <span data-submit-label>Save demo update</span>
+              </button>
+              <button class="button button-secondary" type="button" data-close-update>Cancel</button>
+            </div>
+            <p class="update-storage-note">Stored only in this browser. Not sent to a server or shared with other visitors.</p>
+          </form>
+        </div>
+      </dialog>
+    </main>
+
+    {% include "partials/site_footer.html" %}
+  </body>
+</html>

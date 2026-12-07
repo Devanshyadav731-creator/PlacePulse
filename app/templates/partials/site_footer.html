@@ -1,0 +1,25 @@
+<footer class="site-footer">
+  <div class="page-width footer-main">
+    <div class="footer-brand-block">
+      <a class="brand footer-brand" href="{{ url_for('home') }}#home" aria-label="PlacePulse home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 42 42" role="presentation">
+            <path d="M21 3.5c-8 0-14.5 6.4-14.5 14.3 0 10.1 14.5 21 14.5 21s14.5-10.9 14.5-21C35.5 9.9 29 3.5 21 3.5Z" fill="currentColor"/>
+            <path d="M11.5 20.5h5.1l2.4-5.3 4.1 11.1 2.4-5.8h5" fill="none" stroke="var(--color-paper)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"/>
+          </svg>
+        </span>
+        <span class="brand-name">PlacePulse</span>
+      </a>
+      <p>Know before you go.</p>
+    </div>
+    <nav class="footer-navigation" aria-label="Footer navigation">
+      <a href="{{ url_for('home') }}#home">Home</a>
+      <a href="{{ url_for('explore') }}">Explore</a>
+      <a href="{{ url_for('about') }}">About</a>
+    </nav>
+  </div>
+  <div class="page-width footer-bottom">
+    <span>&copy; <span class="current-year"></span> PlacePulse</span>
+    <span>Made for the places that make a place.</span>
+  </div>
+</footer>

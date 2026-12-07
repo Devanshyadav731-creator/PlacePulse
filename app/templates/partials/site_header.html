@@ -1,0 +1,48 @@
+<header class="site-header">
+  <div class="header-inner page-width">
+    <a class="brand" href="{{ url_for('home') }}#home" aria-label="PlacePulse home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 42 42" role="presentation">
+          <path d="M21 3.5c-8 0-14.5 6.4-14.5 14.3 0 10.1 14.5 21 14.5 21s14.5-10.9 14.5-21C35.5 9.9 29 3.5 21 3.5Z" fill="currentColor"/>
+          <path d="M11.5 20.5h5.1l2.4-5.3 4.1 11.1 2.4-5.8h5" fill="none" stroke="var(--color-paper)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"/>
+        </svg>
+      </span>
+      <span class="brand-name">PlacePulse</span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="primary-navigation"
+      aria-label="Open navigation menu"
+    >
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+      <a
+        class="nav-link"
+        href="{{ url_for('home') }}#home"
+        {% if current_page == "home" %}aria-current="page"{% endif %}
+      >Home</a>
+      <a
+        class="nav-link"
+        href="{{ url_for('explore') }}"
+        {% if current_page == "explore" %}aria-current="page"{% endif %}
+      >Explore</a>
+      <a
+        class="nav-link"
+        href="{{ url_for('about') }}"
+        {% if current_page == "about" %}aria-current="page"{% endif %}
+      >About</a>
+      <a class="button button-small button-primary nav-cta" href="{{ url_for('explore') }}">
+        Explore Places
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>

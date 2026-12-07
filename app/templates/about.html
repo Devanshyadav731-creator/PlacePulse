@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Learn about PlacePulse, a prototype for sharing practical, recent context about places before a visit."
+    >
+    <meta name="theme-color" content="#FAFBF8">
+    <title>{{ title }} — Know before you go.</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/about.css') }}">
+    <script src="{{ url_for('static', path='/js/main.js') }}" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    {% include "partials/site_header.html" %}
+
+    <main id="main-content" class="about-page">
+      <section class="about-hero" aria-labelledby="about-title">
+        <div class="page-width about-hero-inner">
+          <div class="about-hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> About PlacePulse</p>
+            <h1 id="about-title">Know more than the stars. <span>Know the place.</span></h1>
+            <p>
+              PlacePulse is a community-powered place-discovery prototype for
+              finding useful, recent context before a visit—details a single
+              rating may not tell you.
+            </p>
+            <div class="about-hero-actions">
+              <a class="button button-primary" href="{{ url_for('explore') }}">
+                Explore Places
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>
+                </svg>
+              </a>
+              <a class="button button-secondary" href="#how-it-works">How it works</a>
+            </div>
+          </div>
+
+          <div
+            class="about-visual"
+            role="img"
+            aria-label="Illustration of practical place details and community perspectives in a PlacePulse concept preview"
+          >
+            <div class="about-visual-orbit orbit-outer"></div>
+            <div class="about-visual-orbit orbit-inner"></div>
+            <div class="about-visual-card">
+              <span class="about-visual-kicker">
+                <span class="about-visual-dot"></span>
+                PLACEPULSE · CONCEPT PREVIEW
+              </span>
+              <h2>Context for your next visit</h2>
+              <div class="about-visual-item">
+                <span class="about-visual-icon icon-context" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H20v16H7.5A2.5 2.5 0 0 0 5 21.5zM5 5.5v16M9 8h7m-7 4h7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>
+                  </svg>
+                </span>
+                <span><strong>Practical details</strong><small>Consider the small things that shape a visit.</small></span>
+              </div>
+              <div class="about-visual-item">
+                <span class="about-visual-icon icon-community" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                    <path d="M3.5 20v-1.5a5.5 5.5 0 0 1 11 0V20m2-14a3 3 0 0 1 0 5.8m2 2.7a4 4 0 0 1 2 3.5V20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/>
+                  </svg>
+                </span>
+                <span><strong>More than one perspective</strong><small>Useful context grows through shared experiences.</small></span>
+              </div>
+              <span class="about-visual-footnote">An idea in progress · not live place information</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-purpose section-space" aria-labelledby="purpose-title">
+        <div class="page-width about-purpose-layout">
+          <div class="about-section-heading">
+            <p class="eyebrow">Why it exists</p>
+            <h2 id="purpose-title">A little context can make a visit feel less like a guess.</h2>
+          </div>
+          <div class="about-purpose-copy">
+            <p>
+              Choosing where to go often comes down to practical questions:
+              whether there is somewhere to sit, what facilities might be
+              available, or what to expect when you arrive.
+            </p>
+            <p>
+              PlacePulse explores a simple idea: bring those useful details
+              together with recent community perspectives, so people can make
+              a more informed choice for themselves.
+            </p>
+          </div>
+        </div>
+
+        <div class="page-width about-principles-grid">
+          <article class="about-principle-card">
+            <span class="about-principle-number">01</span>
+            <span class="about-principle-icon principle-mint" aria-hidden="true">
+              <svg viewBox="0 0 28 28">
+                <circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                <path d="m17 17 6 6m-11-14v6m-3-3h6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/>
+              </svg>
+            </span>
+            <h3>Practical by design</h3>
+            <p>Make room for useful place details alongside high-level ratings.</p>
+          </article>
+          <article class="about-principle-card">
+            <span class="about-principle-number">02</span>
+            <span class="about-principle-icon principle-orange" aria-hidden="true">
+              <svg viewBox="0 0 28 28">
+                <circle cx="14" cy="14" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M14 8v6l4 2m-13-2h3m12 0h3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+              </svg>
+            </span>
+            <h3>Mindful of time</h3>
+            <p>Show when a note was shared so visitors can judge its freshness.</p>
+          </article>
+          <article class="about-principle-card">
+            <span class="about-principle-number">03</span>
+            <span class="about-principle-icon principle-green" aria-hidden="true">
+              <svg viewBox="0 0 28 28">
+                <path d="M14 24s-9-5.8-9-12a4.8 4.8 0 0 1 9-2.5 4.8 4.8 0 0 1 9 2.5c0 6.2-9 12-9 12Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/>
+              </svg>
+            </span>
+            <h3>Open to perspectives</h3>
+            <p>Help people consider lived experiences without reducing a place to one score.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="about-steps-section section-space" id="how-it-works" aria-labelledby="about-steps-title">
+        <div class="page-width">
+          <div class="section-heading centered-heading">
+            <p class="eyebrow">A simple idea</p>
+            <h2 id="about-steps-title">Three steps to a <span>clearer picture.</span></h2>
+            <p>The prototype brings place discovery, practical details, and sharing into one flow.</p>
+          </div>
+          <div class="steps-grid">
+            <article class="step-card">
+              <div class="step-icon step-icon-mint" aria-hidden="true">
+                <svg viewBox="0 0 48 48">
+                  <circle cx="21" cy="21" r="12" fill="none" stroke="currentColor" stroke-width="2.6"/>
+                  <path d="m30 30 9 9M21 15v12m-6-6h12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.6"/>
+                </svg>
+              </div>
+              <span class="step-number">01</span>
+              <h3>Discover a place</h3>
+              <p>Browse a place that fits what you are looking for.</p>
+            </article>
+            <article class="step-card">
+              <div class="step-icon step-icon-peach" aria-hidden="true">
+                <svg viewBox="0 0 48 48">
+                  <path d="M12 9h24a3 3 0 0 1 3 3v26H9V12a3 3 0 0 1 3-3Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6"/>
+                  <path d="M16 17h16m-16 7h10m-10 7h13" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.6"/>
+                </svg>
+              </div>
+              <span class="step-number">02</span>
+              <h3>Check recent context</h3>
+              <p>Review practical details and see when sample updates were shared.</p>
+            </article>
+            <article class="step-card">
+              <div class="step-icon step-icon-green" aria-hidden="true">
+                <svg viewBox="0 0 48 48">
+                  <path d="M24 39s-15-9.2-15-21a8 8 0 0 1 15-3 8 8 0 0 1 15 3c0 11.8-15 21-15 21Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6"/>
+                  <path d="M16 24h5l3-6 4 12 3-6h2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>
+                </svg>
+              </div>
+              <span class="step-number">03</span>
+              <h3>Share what you know</h3>
+              <p>Try a local-only demo report to see how a helpful update could appear.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-context-section section-space" aria-labelledby="context-title">
+        <div class="page-width about-context-layout">
+          <div class="about-section-heading">
+            <p class="eyebrow">Beyond the stars</p>
+            <h2 id="context-title">A rating is a summary. Recent details add context.</h2>
+            <p>
+              Both can be useful. A rating captures an overall impression;
+              practical notes can help answer questions about a particular visit.
+            </p>
+          </div>
+          <div class="context-comparison">
+            <article class="context-card context-rating">
+              <span class="context-card-label">A rating can offer</span>
+              <div class="rating-stars" aria-label="Illustrative star rating concept">
+                <span aria-hidden="true">★★★★★</span>
+                <small>Overall impression</small>
+              </div>
+              <p>A quick, high-level signal about how people felt.</p>
+            </article>
+            <article class="context-card context-details">
+              <span class="context-card-label">Recent context can add</span>
+              <ul>
+                <li><span aria-hidden="true">✓</span> Practical facility details</li>
+                <li><span aria-hidden="true">✓</span> A time attached to an update</li>
+                <li><span aria-hidden="true">✓</span> More than one perspective</li>
+              </ul>
+              <p>Specific information to consider for your own plans.</p>
+            </article>
+            <p class="context-demo-note">Illustrative comparison only · no real ratings or reports shown</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-vision-section">
+        <div class="page-width about-vision">
+          <div>
+            <p class="eyebrow">The vision</p>
+            <h2>A more informed way to decide where to go.</h2>
+            <p>
+              The vision for PlacePulse is a welcoming place guide where
+              practical, timely community knowledge helps people choose visits
+              with a little more confidence.
+            </p>
+          </div>
+          <a class="button button-primary" href="{{ url_for('explore') }}">
+            Explore the prototype
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <aside class="page-width about-transparency" aria-label="Prototype transparency">
+        <span class="transparency-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M12 11v5m0-8h.01" stroke="currentColor" stroke-linecap="round" stroke-width="1.9"/>
+          </svg>
+        </span>
+        <div>
+          <strong>This is a prototype, not a live place service.</strong>
+          <p>
+            Listings and sample community updates are fictional. Reports you
+            submit are demonstrations stored only in this browser; they are not
+            sent to a server or shared with other visitors.
+          </p>
+        </div>
+      </aside>
+    </main>
+
+    {% include "partials/site_footer.html" %}
+  </body>
+</html>

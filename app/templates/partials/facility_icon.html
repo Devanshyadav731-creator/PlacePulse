@@ -1,0 +1,30 @@
+{% if facility.icon == "wifi" %}
+<svg viewBox="0 0 28 28">
+  <path d="M3 9a17 17 0 0 1 22 0M6.5 13a11.5 11.5 0 0 1 15 0M10 17a6 6 0 0 1 8 0"/>
+  <circle cx="14" cy="21.5" r="1.5"/>
+</svg>
+{% elif facility.icon == "water" %}
+<svg viewBox="0 0 28 28">
+  <path d="M14 3C11 8 6.5 13 6.5 17.5a7.5 7.5 0 0 0 15 0C21.5 13 17 8 14 3Z"/>
+  <path d="M10 18a4 4 0 0 0 4 4"/>
+</svg>
+{% elif facility.icon == "seating" %}
+<svg viewBox="0 0 28 28">
+  <path d="M7 14V7a2 2 0 0 1 4 0v5h8V7a2 2 0 0 1 4 0v9H7zM5 16v7m18-7v7M5 19h18"/>
+</svg>
+{% elif facility.icon == "charging" %}
+<svg viewBox="0 0 28 28">
+  <path d="M16 3 7 15h6l-1 10 9-13h-6z"/>
+</svg>
+{% elif facility.icon == "toilet" %}
+<svg viewBox="0 0 28 28">
+  <path d="M7 4h14v8H7zM8 12v3a6 6 0 0 0 12 0v-3M11 21v3m6-3v3"/>
+  <path d="M11 8h.01m6-.01h.01"/>
+</svg>
+{% else %}
+<svg viewBox="0 0 28 28">
+  <circle cx="17.5" cy="6" r="2.5"/>
+  <circle cx="11" cy="20" r="5"/>
+  <path d="m15 9-4 7h6l3 5m-8-7 5 2m-7 3 1-7"/>
+</svg>
+{% endif %}

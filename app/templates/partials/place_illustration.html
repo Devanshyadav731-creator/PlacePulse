@@ -1,0 +1,28 @@
+<svg viewBox="0 0 400 220">
+  <circle class="card-art-sun" cx="318" cy="48" r="26"/>
+  <path class="card-art-hill" d="M0 161c73-39 121-29 182-1s125 26 218-17v77H0Z"/>
+  <path class="card-art-ground" d="M0 184c75-22 146-8 204 10s123 4 196-20v46H0Z"/>
+  {% if place.visual == "cafe" or place.visual == "restaurant" %}
+  <g class="card-art-icon" transform="translate(150 77)">
+    <path d="M19 11h64v55a31 31 0 0 1-31 31h-2a31 31 0 0 1-31-31z"/>
+    <path d="M83 24h15a16 16 0 0 1 0 32H83M30 4c0-7 8-7 8-14m18 14c0-7 8-7 8-14"/>
+    <path d="M28 105h56"/>
+  </g>
+  {% elif place.visual == "library" or place.visual == "study" %}
+  <g class="card-art-icon" transform="translate(145 68)">
+    <path d="M18 22h42a15 15 0 0 1 15 15v70H33a15 15 0 0 0-15 15z"/>
+    <path d="M75 37a15 15 0 0 1 15-15h42v100H90a15 15 0 0 0-15 15z"/>
+    <path d="M34 43h26m-26 13h26m50-13h26m-26 13h26"/>
+  </g>
+  {% elif place.visual == "park" %}
+  <g class="card-art-icon" transform="translate(147 49)">
+    <path d="M52 5C28 5 10 24 10 49h84C94 24 76 5 52 5Z"/>
+    <path d="M52 50v78m-28 0h56M21 73h62"/>
+  </g>
+  {% else %}
+  <g class="card-art-icon" transform="translate(144 70)">
+    <path d="M23 102h112m-98 0V70m84 32V70M29 70h96m-84-12h72l-8-28H41z"/>
+    <path d="M50 30V13m28 17V7m28 23V13"/>
+  </g>
+  {% endif %}
+</svg>

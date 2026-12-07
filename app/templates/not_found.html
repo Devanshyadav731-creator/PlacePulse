@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#FAFBF8">
+    <title>{{ title }} — PlacePulse</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/explore.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/place-detail.css') }}">
+    <script src="{{ url_for('static', path='/js/main.js') }}" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    {% include "partials/site_header.html" %}
+
+    <main id="main-content" class="page-width not-found-page">
+      <div class="not-found-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64">
+          <path d="M32 5C19 5 9 15 9 28c0 17 23 32 23 32s23-15 23-32C55 15 45 5 32 5Z" fill="currentColor"/>
+          <path d="m23 29 6-7 6 7 6-7" fill="none" stroke="var(--color-paper)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>
+        </svg>
+      </div>
+      <p class="eyebrow">A small detour</p>
+      <h1>We couldn't find that place.</h1>
+      <p>The link may be out of date, or this fictional demo place may not be in our sample collection.</p>
+      <div class="not-found-actions">
+        <a class="button button-primary" href="{{ url_for('explore') }}">Back to Explore Places</a>
+        <a class="button button-secondary" href="{{ url_for('home') }}">Go to homepage</a>
+      </div>
+    </main>
+
+    {% include "partials/site_footer.html" %}
+  </body>
+</html>
